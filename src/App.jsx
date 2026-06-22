@@ -15,7 +15,11 @@ function App() {
     <>
       <main className="h-screen my-8 flex gap-8">
         <ProjectSidebar projectHandle={newProjectHandle} />
-        {hasProject ? <NewProject /> : <NoProjectSelected />}
+        {hasProject ? (
+          <NewProject projectHandle={newProjectHandle} />
+        ) : (
+          <NoProjectSelected projectHandle={newProjectHandle} />
+        )}
       </main>
     </>
   );
