@@ -11,11 +11,11 @@ function App() {
   };
   const [projectState, setProjectState] = useState(initialState);
 
-  const handleStartProject = function () {
+  const handleInitProject = function (status) {
     setProjectState(prevState => {
       return {
         ...prevState,
-        currentProjectStatus: null,
+        currentProjectStatus: status,
       };
     });
   };
@@ -33,17 +33,22 @@ function App() {
 
   let content;
   if (projectState.currentProjectStatus === undefined) {
-    content = <NoProjectSelected onAddProjectHandle={handleStartProject} />;
+    content = <NoProjectSelected onAddProjectHandle={handleInitProject} />;
   }
   if (projectState.currentProjectStatus === null) {
-    content = <NewProject onAddNewProject={handleAddNewProject} />;
+    content = (
+      <NewProject
+        onAddNewProject={handleAddNewProject}
+        onCancel={handleInitProject}
+      />
+    );
   }
 
   return (
     <>
       <main className="h-screen my-8 flex gap-8">
         <ProjectSidebar
-          onAddProjectHandle={handleStartProject}
+          onAddProjectHandle={handleInitProject}
           projects={projectState}
         />
         {content}
