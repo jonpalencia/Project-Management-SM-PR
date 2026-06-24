@@ -1,6 +1,6 @@
 import Button from './Button';
 
-export default function ProjectSidebar({ projectHandle }) {
+export default function ProjectSidebar({ onAddProjectHandle }) {
   return (
     <>
       <aside className="w-1/3 px-8 py-16 bg-stone-900 text-stone-50 md:w-72 rounded-r-xl">
@@ -8,7 +8,7 @@ export default function ProjectSidebar({ projectHandle }) {
           Your Projects
         </h2>
         <div>
-          <Button onClick={projectHandle}>+ Add Project</Button>
+          <Button onClick={onAddProjectHandle}>+ Add Project</Button>
         </div>
         <ul></ul>
       </aside>

@@ -1,7 +1,7 @@
 import Button from './Button';
 import noProjectImage from '../assets/no-projects.png';
 
-export default function NoProjectSelected({ projectHandle }) {
+export default function NoProjectSelected({ onAddProjectHandle }) {
   return (
     <div className="mt-24 text-center w-2/3">
       <img
@@ -16,7 +16,7 @@ export default function NoProjectSelected({ projectHandle }) {
         Select a project or get started with a new one
       </p>
       <p className="mt-8">
-        <Button onClick={projectHandle}>Create new project</Button>
+        <Button onClick={onAddProjectHandle}>Create new project</Button>
       </p>
     </div>
   );
