@@ -16,7 +16,9 @@ export default function NoProjectSelected({ onAddProjectHandle }) {
         Select a project or get started with a new one
       </p>
       <p className="mt-8">
-        <Button onClick={onAddProjectHandle}>Create new project</Button>
+        <Button onClick={() => onAddProjectHandle(null)}>
+          Create new project
+        </Button>
       </p>
     </div>
   );

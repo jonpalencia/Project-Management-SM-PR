@@ -14,7 +14,9 @@ export default function ProjectSidebar({ onAddProjectHandle, projects }) {
           Your Projects
         </h2>
         <div>
-          <Button onClick={onAddProjectHandle}>+ Add Project</Button>
+          <Button onClick={() => onAddProjectHandle(null)}>
+            + Add Project
+          </Button>
         </div>
         <ul className="mt-8">
           {projects
