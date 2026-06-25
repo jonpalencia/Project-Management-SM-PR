@@ -8,6 +8,7 @@ function App() {
   const initialState = {
     currentProjectStatus: undefined,
     projects: [],
+    currentProject: null,
   };
   const [projectState, setProjectState] = useState(initialState);
 
