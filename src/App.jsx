@@ -30,8 +30,6 @@ function App() {
     });
   };
 
-  console.log(projectState);
-
   let content;
   if (projectState.currentProjectStatus === undefined) {
     content = <NoProjectSelected onAddProjectHandle={handleInitProject} />;
