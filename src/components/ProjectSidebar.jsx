@@ -2,7 +2,8 @@ import { useRef } from 'react';
 import Button from './Button';
 
 export default function ProjectSidebar(props) {
-  const { onAddProjectHandle, projects, onSelectProject } = props;
+  const { onAddProjectHandle, projects, onSelectProject, onFindProject } =
+    props;
   const projectIdRef = useRef();
 
   const handleSelectProject = function (e) {
@@ -10,8 +11,7 @@ export default function ProjectSidebar(props) {
     const projectResult = projects.projects.filter(
       proj => proj.id === selectedProjId,
     );
-    console.log(projectResult);
-    // console.log(projects.projects);
+    onFindProject(selectedProjId);
   };
 
   return (

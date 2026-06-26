@@ -3,6 +3,7 @@ import React, { useState, useRef } from 'react';
 import NoProjectSelected from './components/NoProjectSelected';
 import ProjectSidebar from './components/ProjectSidebar';
 import NewProject from './components/NewProjects';
+import SelectedProject from './components/SelectedProject';
 
 function App() {
   const initialState = {
@@ -12,7 +13,7 @@ function App() {
   };
   const [projectState, setProjectState] = useState(initialState);
 
-  const handleInitProject = function (status) {
+  const handleCurrentProjectStatus = function (status) {
     setProjectState(prevState => {
       return {
         ...prevState,
@@ -30,15 +31,37 @@ function App() {
     });
   };
 
-  let content;
+  // const handleFindProject = function (id) {
+  //   handleCurrentProjectStatus(id);
+  // };
+
+  const handleDeleteProject = function (id) {
+    setProjectState(prevState => {
+      return {
+        ...prevState,
+        currentProjectStatus: null,
+        projects: [...prevState.projects.filter(proj => proj.id !== id)],
+      };
+    });
+  };
+
+  let content = (
+    <SelectedProject
+      projects={projectState.projects}
+      currentProjId={projectState.currentProjectStatus}
+      onDelete={handleDeleteProject}
+    />
+  );
   if (projectState.currentProjectStatus === undefined) {
-    content = <NoProjectSelected onAddProjectHandle={handleInitProject} />;
+    content = (
+      <NoProjectSelected onAddProjectHandle={handleCurrentProjectStatus} />
+    );
   }
   if (projectState.currentProjectStatus === null) {
     content = (
       <NewProject
         onAddNewProject={handleAddNewProject}
-        onCancel={handleInitProject}
+        onCancel={handleCurrentProjectStatus}
       />
     );
   }
@@ -47,8 +70,10 @@ function App() {
     <>
       <main className="h-screen my-8 flex gap-8">
         <ProjectSidebar
-          onAddProjectHandle={handleInitProject}
+          onAddProjectHandle={handleCurrentProjectStatus}
           projects={projectState}
+          // onFindProject={handleFindProject}
+          onFindProject={handleCurrentProjectStatus}
         />
         {content}
       </main>
