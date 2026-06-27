@@ -12,16 +12,18 @@ export default function NewProject({ onAddNewProject, onCancel }) {
     if (!titleRef.current.value.trim()) {
       return dialog.current.open();
     }
-    const titleValue = titleRef.current.value.trim();
+    let titleValue = titleRef.current.value.trim();
     const descValue = descRef.current.value;
     const dueValue = dueRef.current.value;
-
+    // Callback fn that will receive an object to add new project.
     onAddNewProject({
       id: Math.floor(Math.random() * 99999 + 1),
       title: titleValue || null,
       description: descValue || null,
       dueDate: dueValue || null,
     });
+    // Clear input field values.
+    titleRef.current.value = descRef.current.value = dueRef.current.value = '';
   };
 
   return (

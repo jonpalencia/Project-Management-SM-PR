@@ -9,7 +9,7 @@ function App() {
   const initialState = {
     currentProjectStatus: undefined,
     projects: [],
-    currentProject: null,
+    tasks: [],
   };
   const [projectState, setProjectState] = useState(initialState);
 
@@ -31,25 +31,42 @@ function App() {
     });
   };
 
-  // const handleFindProject = function (id) {
-  //   handleCurrentProjectStatus(id);
-  // };
-
   const handleDeleteProject = function (id) {
     setProjectState(prevState => {
       return {
         ...prevState,
         currentProjectStatus: null,
         projects: [...prevState.projects.filter(proj => proj.id !== id)],
+        tasks: [...prevState.tasks.filter(task => task.taskProjId !== id)],
+      };
+    });
+  };
+
+  const handleAddTask = function (newTask) {
+    setProjectState(prevState => {
+      return {
+        ...prevState,
+        tasks: [...prevState.tasks, newTask],
+      };
+    });
+  };
+
+  const handleDeleteTask = function (id) {
+    setProjectState(prevState => {
+      return {
+        ...prevState,
+        tasks: [...prevState.tasks.filter(task => task.taskId !== id)],
       };
     });
   };
 
   let content = (
     <SelectedProject
-      projects={projectState.projects}
+      onProjectState={projectState}
       currentProjId={projectState.currentProjectStatus}
       onDelete={handleDeleteProject}
+      onAddTask={handleAddTask}
+      onDeleteTask={handleDeleteTask}
     />
   );
   if (projectState.currentProjectStatus === undefined) {
