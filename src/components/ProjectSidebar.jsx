@@ -2,8 +2,7 @@ import { useRef } from 'react';
 import Button from './Button';
 
 export default function ProjectSidebar(props) {
-  const { onAddProjectHandle, projects, onSelectProject, onFindProject } =
-    props;
+  const { onAddProjectHandle, projects, onFindProject } = props;
   const projectIdRef = useRef();
 
   const handleSelectProject = function (e) {

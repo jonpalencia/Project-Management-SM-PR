@@ -1,5 +1,14 @@
-export default function SelectedProject({ projects, currentProjId, onDelete }) {
-  const currentProject = projects.find(proj => proj.id === currentProjId);
+import { useRef } from 'react';
+import Tasks from './Tasks';
+import Modal from './Modal';
+
+export default function SelectedProject(props) {
+  const { onProjectState, currentProjId, onDelete, onAddTask, onDeleteTask } =
+    props;
+  const dialog = useRef();
+  const currentProject = onProjectState.projects.find(
+    proj => proj.id === currentProjId,
+  );
   const formattedDate = new Date(currentProject.dueDate).toLocaleDateString(
     navigator.language,
     {
@@ -9,7 +18,9 @@ export default function SelectedProject({ projects, currentProjId, onDelete }) {
     },
   );
 
-  console.log(currentProject.id);
+  const handleDelete = function () {
+    onDelete(currentProject.id);
+  };
 
   return (
     <>
@@ -20,7 +31,7 @@ export default function SelectedProject({ projects, currentProjId, onDelete }) {
               {currentProject.title}
             </h1>
             <button
-              onClick={() => onDelete(currentProject.id)}
+              onClick={handleDelete}
               className="text-stone-600 hover:text-stone-950"
             >
               Delete
@@ -31,7 +42,12 @@ export default function SelectedProject({ projects, currentProjId, onDelete }) {
             {currentProject.description}
           </p>
         </header>
-        TASKS
+        <Tasks
+          projectState={onProjectState}
+          currProjectId={currentProject}
+          onAdd={onAddTask}
+          onDeleteTask={onDeleteTask}
+        />
       </div>
     </>
   );
